@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Konstruedu - Certificado de Especialista Modelador BIM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+            color: #1e2a3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .certificate-page {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        /* Header simple solo con logo */
+        .top-bar {
+            background: #1f2a3e;
+            padding: 1rem 2rem;
+        }
+        .logo {
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .logo span {
+            color: #f5b042;
+        }
+        /* Contenido principal */
+        .certificate-content {
+            padding: 2rem 2rem 1.5rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #1e40af;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: #4b5563;
+            border-left: 3px solid #f5b042;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+        .recipient-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            color: #1f2a3e;
+        }
+        .specialization-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1f2a3e;
+        }
+        .description {
+            color: #4b5563;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 24px;
+        }
+        .info-item {
+            flex: 1;
+        }
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #6b7280;
+        }
+        .info-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .buttons {
+            margin: 1.5rem 0;
+        }
+        .btn-outline {
+            background: #f5b042;
+            color: #1f2a3e;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            background: #e09e2e;
+        }
+        .qr-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .qr-code-box {
+            background: white;
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        canvas {
+            width: 80px;
+            height: 80px;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+        .qr-text {
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .footer {
+            background: #1f2a3e;
+            color: #9ca3af;
+            padding: 1rem 2rem;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .certificate-content { padding: 1rem; }
+            .recipient-name { font-size: 1.3rem; }
+            .specialization-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="certificate-page">
+    <div class="top-bar">
+        <div class="logo">KONSTRU<span>EDU</span></div>
+    </div>
+
+    <div class="certificate-content">
+        <div class="badge">Credencial oficial</div>
+        <div class="title">acreditada a:</div>
+        <div class="recipient-name">RIKY MAGIVER QUISPE CANDIA</div>
+        
+        <div class="sub">ESPECIALIZACIÓN</div>
+        <div class="specialization-title">Especialista Modelador BIM</div>
+        
+        <div class="description">
+            Serás capaz de realizar el modelado BIM de un proyecto de edificaciones con Revit en todas sus especialidades como estructuras, arquitectura e instalaciones (IISS, IIEE, IIMM) y a partir de ello extraer mediciones, generar planos, realizar la coordinación BIM y mucho más.
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Fecha de entrega</div>
+                <div class="info-value">31 de Enero del 2024</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Duración</div>
+                <div class="info-value">180 horas académicas</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Código de verificación</div>
+                <div class="info-value">KON-2024-BIM-003</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-outline" id="descargarBtn"><i class="fas fa-download"></i> Descargar certificado</button>
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-code-box">
+                <canvas id="qrCanvas" width="80" height="80"></canvas>
+            </div>
+            <div class="qr-text">
+                <i class="fas fa-qrcode"></i> Escanea para verificar<br>
+                la autenticidad del certificado
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Konstruedu - Todos los derechos reservados
+    </div>
+</div>
+
+<script>
+    // URL de la página actual (cuando esté publicada en GitHub Pages)
+    const pageUrl = window.location.href;
+    // Enlace de verificación / descarga (PDF en Drive)
+    const driveUrl = "https://drive.google.com/file/d/1ORXpq2V8t9uX4AczP1wsY2de4Yryenvz/view?usp=drive_link";
+
+    // Generar QR apuntando a la misma página (para que al escanear se abra el certificado online)
+    function drawQR(url, canvasEl, moduleSize = 4) {
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        const modules = qr.getModuleCount();
+        const size = modules * moduleSize;
+        canvasEl.width = size;
+        canvasEl.height = size;
+        const ctx = canvasEl.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#000000';
+        for (let row = 0; row < modules; row++) {
+            for (let col = 0; col < modules; col++) {
+                if (qr.isDark(row, col)) {
+                    ctx.fillRect(col * moduleSize, row * moduleSize, moduleSize, moduleSize);
+                }
+            }
+        }
+    }
+
+    const canvas = document.getElementById('qrCanvas');
+    // El QR apunta a la URL actual de la página (cuando esté publicada, se abrirá esta misma credencial)
+    drawQR(pageUrl, canvas, 4);
+
+    // Botón "Descargar certificado" - abre el PDF de Drive
+    document.getElementById('descargarBtn').addEventListener('click', () => {
+        window.open(driveUrl, '_blank');
+    });
+
+    // Advertencia si se ejecuta localmente
+    if (pageUrl.startsWith('file://')) {
+        console.warn("⚠️ La página se ejecuta localmente. El QR funcionará correctamente solo cuando esté publicada en un servidor (GitHub Pages, Netlify, etc.).");
+    }
+</script>
+</body>
+</html>
